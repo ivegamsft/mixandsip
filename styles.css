@@ -1,0 +1,69 @@
+:root{
+  --bg:#0f1724; --card:#0b1220; --muted:#98a0b3; --accent:#6ee7b7; --glass: rgba(255,255,255,0.04);
+  --radius:12px; font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:linear-gradient(180deg,#071127 0%, #0f1724 100%);color:#e6eef6}
+.top{display:flex;justify-content:space-between;align-items:center;padding:20px 32px}
+.brand h1{margin:0;font-size:22px;letter-spacing:0.2px}
+.tag{margin:2px 0 0;color:var(--muted);font-size:13px}
+.controls{display:flex;gap:10px;align-items:center}
+.controls input, .controls select{padding:8px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:var(--glass);color:inherit}
+.controls button{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:8px 10px;border-radius:8px;color:var(--accent);cursor:pointer}
+main{display:flex;gap:24px;padding:20px 32px}
+.sidebar{width:220px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:16px;border-radius:var(--radius);border:1px solid rgba(255,255,255,0.03)}
+.sidebar h3{margin-top:0}
+.sidebar button{display:block;width:100%;margin:8px 0;padding:10px;border-radius:10px;border:none;background:var(--accent);color:#042018;font-weight:600;cursor:pointer}
+.legend{margin-top:14px;color:var(--muted);font-size:13px}
+.pill{display:inline-block;width:12px;height:12px;border-radius:6px;margin-right:8px;vertical-align:middle}
+.pill.mocktail{background:#7ee7b4}
+.pill.wine{background:#ef9a9a}
+.content{flex:1}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);cursor:pointer}
+.card h4{margin:0 0 8px}
+.meta{font-size:13px;color:var(--muted);display:flex;justify-content:space-between}
+.card .tags{margin-top:10px;display:flex;gap:8px}
+.tag-pill{padding:6px 8px;border-radius:999px;background:rgba(255,255,255,0.02);font-size:12px}
+.card .fav{float:right;color:var(--muted);cursor:pointer}
+.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:20px}
+.modal[aria-hidden="false"]{display:flex;background:linear-gradient(0deg, rgba(2,6,23,0.7), rgba(2,6,23,0.7))}
+.modal-content{background:linear-gradient(180deg,#071426 0%, #0b1622 100%);padding:18px;border-radius:12px;max-width:760px;width:100%;box-shadow:0 6px 30px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.03);position:relative}
+.close{position:absolute;right:12px;top:8px;background:transparent;border:none;color:var(--muted);font-size:18px;cursor:pointer}
+.recipe-ingredients{margin:12px 0;padding-left:18px;color:var(--muted)}
+.form-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+.form-actions button{padding:8px 12px;border-radius:8px;border:none;cursor:pointer}
+
+/* New: improved modal form layout (single-column for easier entry) */
+.modal-content form{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+.modal-content form label{display:block;color:var(--muted);font-weight:600;margin-bottom:6px}
+.modal-content form label input,
+.modal-content form label textarea,
+.modal-content form label select{
+  width:100%;
+  padding:12px 14px;
+  border-radius:10px;
+  border:1px solid rgba(255,255,255,0.06);
+  background:rgba(255,255,255,0.02);
+  color:inherit;
+  font:inherit;
+}
+.modal-content form textarea{min-height:140px;resize:vertical}
+.modal-content form label.span-2{grid-column:1 / -1}
+.modal-content form .form-actions{grid-column:1 / -1;justify-content:flex-end;margin-top:12px}
+
+/* Fix: make dropdown options readable */
+.controls{position:relative;z-index:10}
+.controls select{color:var(--muted);background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06)}
+/* Native option styling (most browsers support color/background-color) */
+.controls select option{color:#06121a;background:#ffffff}
+.controls select:focus{outline:2px solid rgba(110,231,183,0.12);outline-offset:2px}
+
+@media (max-width:800px){main{flex-direction:column}.sidebar{width:100%}}
+
+@media (max-width:720px){
+  .modal-content{padding:16px}
+  .modal-content form{grid-template-columns:1fr}
+  .modal-content form label.span-2{grid-column:auto}
+}
+.footer-note{color:var(--muted);font-size:13px;margin-top:12px}

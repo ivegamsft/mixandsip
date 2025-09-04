@@ -1,0 +1,46 @@
+name: Deploy static site to Azure Storage + Purge CDN
+on:
+  push:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: 'Login to Azure'
+        uses: azure/login@v2
+        with:
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
+
+      - name: Upload site to $web container
+        env:
+          RESOURCE_GROUP: ${{ secrets.RESOURCE_GROUP }}
+          STORAGE_ACCOUNT: ${{ secrets.STORAGE_ACCOUNT_NAME }}
+        run: |
+          set -e
+          echo "Getting connection string..."
+          CONN=$(az storage account show-connection-string -g "$RESOURCE_GROUP" -n "$STORAGE_ACCOUNT" -o tsv)
+          echo "Uploading files to the $web container..."
+          az storage blob upload-batch --connection-string "$CONN" -s . -d '$web' --no-progress --pattern "**/*"
+
+      - name: Purge CDN endpoint
+        env:
+          RESOURCE_GROUP: ${{ secrets.RESOURCE_GROUP }}
+          CDN_PROFILE: ${{ secrets.CDN_PROFILE_NAME }}
+          CDN_ENDPOINT: ${{ secrets.CDN_ENDPOINT_NAME }}
+        run: |
+          echo "Purging CDN endpoint to invalidate cache"
+          az cdn endpoint purge -g "$RESOURCE_GROUP" --profile-name "$CDN_PROFILE" -n "$CDN_ENDPOINT" --content-paths '/*'
+
+# Required repository secrets (set in GitHub repository settings):
+# - AZURE_CREDENTIALS : JSON for azure/login (service principal)
+# - RESOURCE_GROUP
+# - STORAGE_ACCOUNT_NAME
+# - CDN_PROFILE_NAME
+# - CDN_ENDPOINT_NAME

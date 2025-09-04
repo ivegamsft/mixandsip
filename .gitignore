@@ -1,0 +1,71 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Node (if used)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Build outputs
+dist/
+build/
+coverage/
+
+# Environment files
+.env
+.env.*
+
+# IDEs
+.vscode/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+
+# Azure / CLI
+.azure/
+*.publishsettings
+*.azureprofile
+
+# Logs
+logs/
+*.log
+
+# Generated artifacts / temp
+tmp/
+temp/
+*.tmp
+
+# GitHub Actions artifacts
+.github/workflows/**/secrets.*
+
+# Ignore the Azure storage $web container output if you accidentally wrote it here
+$web/
+
+# Keep infra Bicep and scripts tracked, but ignore any local secrets
+**/secrets.*
+
+# Misc
+*.zip
+*.tar
+
+# Local editor files
+*.swp
+*~
+
+# macOS
+.AppleDouble
+.LSOverride
+
+# Windows image file cache
+ehthumbs.db
+
+# End of .gitignore
